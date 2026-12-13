@@ -34,3 +34,32 @@ test('accepts each specific mood and rejects unknown moods', () => {
   form.set('mood', 'forged');
   assert.throws(() => validatePreferences(form));
 });
+
+test('surprise ignores personal text and preserves time and spending preferences', () => {
+  const form = new FormData();
+  form.set('mode', 'surprise');
+  form.set('idea', 'Private draft');
+  form.set('budget', 'Free');
+  form.set('duration', '1 hour');
+  const result = validatePreferences(form);
+  assert.ok(boroughs.includes(result.borough));
+  assert.ok(moods.includes(result.mood));
+  assert.notEqual(result.idea, 'Private draft');
+  assert.equal(result.budget, 'Free');
+  assert.equal(result.duration, '1 hour');
+});
+
+test('normal and surprise generation reject forged constraints', () => {
+  const form = new FormData();
+  form.set('borough', 'Brooklyn');
+  form.set('mood', moods[0]);
+  form.set('idea', 'Explore a garden');
+  for (const mode of ['normal', 'surprise']) {
+    form.set('mode', mode);
+    for (const field of ['duration', 'budget']) {
+      form.set(field, 'forged');
+      assert.throws(() => validatePreferences(form));
+      form.delete(field);
+    }
+  }
+});

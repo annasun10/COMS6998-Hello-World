@@ -3,6 +3,8 @@ import { createAuthClient } from "@/lib/supabase/server";
 import { connection } from "next/server";
 import { createSupabaseClient } from "@/lib/supabase";
 
+export const metadata = { title: "Game library" };
+
 export default async function Home() {
   await connection();
   const auth = await createAuthClient();
@@ -30,7 +32,7 @@ export default async function Home() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
+    <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
       <header className="mb-10">
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
           Game library

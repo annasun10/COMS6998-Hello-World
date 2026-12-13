@@ -3,6 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { hasNames, requireProfile } from "@/lib/profile";
 
+export const metadata = { title: "My profile" };
+
 export default async function Profile() {
   const { supabase, user, profile } = await requireProfile();
   if (!hasNames(profile)) redirect("/profile/edit");
@@ -15,7 +17,7 @@ export default async function Profile() {
   const name = `${profile.first_name} ${profile.last_name}`;
   const initials = `${profile.first_name?.[0] || ""}${profile.last_name?.[0] || ""}`;
 
-  return <main className="page-shell">
+  return <main id="main" tabIndex={-1} className="page-shell">
     <p className="eyebrow">Your corner of Sidequest</p>
     <h1 className="page-title">My Profile</h1>
     <p className="mt-4 mb-8 text-zinc-600">A familiar face for your next city adventure.</p>
@@ -27,6 +29,10 @@ export default async function Profile() {
         <Link href="/profile/edit" className="vote-button mt-5">Edit Profile</Link>
       </div>
     </section>
-    <Link href="/quests#create" className="button mt-8">Make a plan <span aria-hidden="true">→</span></Link>
+    <div className="mt-8 flex flex-wrap items-center gap-3">
+      <Link className="vote-button" href="/quests/memories">My memories</Link>
+      <Link className="vote-button" href="/quests/passport">My NYC passport</Link>
+      <Link href="/quests#create" className="button">Make a plan <span aria-hidden="true">→</span></Link>
+    </div>
   </main>;
 }

@@ -1,0 +1,28 @@
+.page {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 40px) 80px;
+}
+.header { margin: 32px 0; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  align-items: start;
+  gap: 24px;
+}
+.card {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  background: white;
+  border: 1px solid #eaddea;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px #39264a07;
+}
+.card:only-child { max-width: 620px; }
+.photo { width: 100%; height: auto; max-height: 440px; object-fit: contain; background: #f7ebf4; }
+.body { padding: 24px; }
+.body h2 { font-size: 23px; font-weight: 700; line-height: 1.2; margin-top: 14px; }
+.body p { white-space: pre-wrap; color: var(--muted); line-height: 1.65; margin-top: 14px; }
+.body a { display: inline-block; color: #9b1859; font-weight: 700; margin-top: 20px; }
+.body a:hover { text-decoration: underline; }
+.paging { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 32px; }

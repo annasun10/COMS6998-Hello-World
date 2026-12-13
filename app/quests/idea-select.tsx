@@ -2,8 +2,9 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
-export default function IdeaSelect({ name, label, options, hint, icon, disabled = false, value: selectedValue, onValueChange, placeholder, getOptionLabel = option => option }: {
+export default function IdeaSelect({ name, label, options, initial, hint, icon, disabled = false, value: selectedValue, onValueChange, placeholder, getOptionLabel = option => option }: {
   name: string;
+  initial?: string;
   label: string;
   options: readonly string[];
   hint: string;
@@ -18,7 +19,7 @@ export default function IdeaSelect({ name, label, options, hint, icon, disabled 
   const container = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const search = useRef({ text: "", time: 0 });
-  const [internalValue, setValue] = useState(options[0]);
+  const [internalValue, setValue] = useState(initial && options.includes(initial) ? initial : options[0]);
   const value = selectedValue ?? internalValue;
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(options.indexOf(value));
@@ -33,6 +34,12 @@ export default function IdeaSelect({ name, label, options, hint, icon, disabled 
     document.addEventListener("pointerdown", closeOutside);
     return () => document.removeEventListener("pointerdown", closeOutside);
   }, [expanded]);
+
+  useEffect(() => {
+    if (expanded) {
+      document.getElementById(`${id}-option-${active}`)?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+  }, [active, expanded, id]);
 
   function select(index: number) {
     if (options[index] === undefined) return;

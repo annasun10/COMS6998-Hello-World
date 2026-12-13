@@ -1,10 +1,12 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { createAuthClient } from "@/lib/supabase/server";
-export async function requireProfile() {
+import { continueTo } from "./return-path";
+
+export async function requireProfile(destination = "/profile") {
   const supabase = await createAuthClient();
   const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) redirect("/login");
+  if (error || !data.user) redirect(continueTo("/login", destination));
   const { data: profile, error: profileError } = await supabase.from("profiles")
     .select("first_name,last_name,avatar_path").eq("id", data.user.id).maybeSingle();
   if (profileError) {

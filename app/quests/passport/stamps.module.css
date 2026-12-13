@@ -1,0 +1,31 @@
+.collection { scroll-margin-top: 155px; }
+.collection p { margin: 8px 0 20px; color: var(--muted); }
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 18px;
+}
+.stamps a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  min-height: 150px;
+  padding: 24px 16px;
+  text-align: center;
+  color: #8c174f;
+  background: #fce5f2;
+  border: 2px dashed currentColor;
+  border-radius: 32px 12px;
+  box-shadow: inset 0 0 0 5px white;
+  overflow-wrap: anywhere;
+}
+.stamps a[data-borough="Manhattan"] { color: #1e40af; background: #dbeafe; }
+.stamps a[data-borough="Queens"] { color: #115e59; background: #ccfbf1; }
+.stamps a[data-borough="Brooklyn"] { color: #9a3412; background: #ffedd5; }
+.stamps a[data-borough="The Bronx"] { color: #5b21b6; background: #ede9fe; }
+.stamps a:hover, .stamps a:focus-visible { border-style: solid; }
+.stamps span { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.stamps strong { max-width: 100%; font: 750 23px/1.15 var(--font-display), sans-serif; }

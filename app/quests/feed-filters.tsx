@@ -9,10 +9,11 @@ type Filters = { neighborhood: string; mood: string; search: string };
 const allBoroughs = "All boroughs";
 const allMoods = "All moods";
 
-export default function FeedFilters({ boroughs, moods, neighborhood, mood, search, sort }: Filters & {
+export default function FeedFilters({ remix, boroughs, moods, neighborhood, mood, search, sort }: Filters & {
   boroughs: string[];
   moods: string[];
   sort?: string;
+  remix?: string;
 }) {
   const router = useRouter();
   const [filters, setFilters] = useOptimistic({ neighborhood, mood, search });
@@ -20,6 +21,7 @@ export default function FeedFilters({ boroughs, moods, neighborhood, mood, searc
   function updateFilter(name: keyof Filters, value: string) {
     const next = { ...filters, [name]: value };
     const params = new URLSearchParams();
+    if (remix) params.set("remix", remix);
     if (sort === "top") params.set("sort", "top");
     if (next.neighborhood) params.set("neighborhood", next.neighborhood);
     if (next.mood) params.set("mood", next.mood);

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { createBrowserAuthClient } from "@/lib/supabase/browser";
 type Profile = { first_name: string | null; last_name: string | null; avatar_path: string | null };
-export default function ProfileForm({ profile, avatarUrl }: { profile: Profile; avatarUrl: string | null }) {
+export default function ProfileForm({ profile, avatarUrl, destination }: { destination: string; profile: Profile; avatarUrl: string | null }) {
   const router = useRouter();
   const photoInput = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -37,10 +37,10 @@ export default function ProfileForm({ profile, avatarUrl }: { profile: Profile; 
       if (photo && profile.avatar_path) {
         await supabase.storage.from("avatars").remove([profile.avatar_path]).catch(() => undefined);
       }
-      router.replace("/profile");
+      router.replace(destination);
       router.refresh();
     } catch (error) {
-      if (uploadedPath) await supabase.storage.from("avatars").remove([uploadedPath]);
+      if (uploadedPath) await supabase.storage.from("avatars").remove([uploadedPath]).catch(() => undefined);
       setError(error instanceof Error ? error.message : "Couldn’t save your profile."); setBusy(false);
     }
   }

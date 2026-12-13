@@ -12,3 +12,17 @@ test('retains introductory and unnumbered text', () => {
   assert.deepEqual(splitQuestPlan('A quiet stroll.\n\nA sunny bench.'), ['A quiet stroll.', 'A sunny bench.']);
   assert.deepEqual(splitQuestPlan(''), []);
 });
+
+import { describeStop } from '../lib/quest-plan.ts';
+
+test('map stops show a separate venue title and description', () => {
+  assert.deepEqual(describeStop('Pier 1 — Explore the waterfront.'), {
+    place: 'Pier 1', description: 'Explore the waterfront.',
+  });
+});
+
+test('legacy itinerary prose is preserved and never used wholesale as a map query', () => {
+  const text = 'Pick up an espresso from Hungarian Pastry Shop on Amsterdam Avenue.';
+  assert.deepEqual(describeStop(text), { place: 'Hungarian Pastry Shop', description: text });
+  assert.equal(describeStop('Enjoy a quiet picnic nearby.').place, '');
+});
